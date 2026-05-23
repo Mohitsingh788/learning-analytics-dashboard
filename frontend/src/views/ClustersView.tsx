@@ -21,7 +21,11 @@ export function ClustersView() {
   const grouped: Record<number, { x: number; y: number; student: string }[]> = {};
   students.forEach((s, i) => {
     const cluster = labels[i];
-    (grouped[cluster] ||= []).push({ x: current[i] * 100, y: velocity[i], student: s });
+    (grouped[cluster] ||= []).push({
+      x: Math.round(current[i] * 1000) / 10,
+      y: Math.round(velocity[i] * 1000) / 1000,
+      student: s,
+    });
   });
 
   return (
@@ -30,8 +34,8 @@ export function ClustersView() {
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart>
             <CartesianGrid />
-            <XAxis dataKey="x" name="Current %" unit="%" domain={[0, 100]} />
-            <YAxis dataKey="y" name="Velocity (slope)" />
+            <XAxis dataKey="x" name="Current %" unit="%" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} type="number" />
+            <YAxis dataKey="y" name="Velocity (slope)" type="number" tickFormatter={(v: number) => v.toFixed(2)} />
             <ZAxis range={[80, 80]} />
             <Tooltip cursor={{ strokeDasharray: "3 3" }} formatter={(v: number, n: string) => [v.toFixed(2), n]} />
             {Object.entries(grouped).map(([cluster, points]) => (

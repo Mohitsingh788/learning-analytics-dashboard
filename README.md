@@ -91,17 +91,25 @@ Students are clustered on a 2-D feature space:
 
 `k` defaults to 4: *high-and-rising*, *high-but-plateaued*, *low-but-rising*, *low-and-declining*. The dashboard surfaces the *low-and-declining* cluster as the intervention priority list.
 
+## Status
+
+MVP end-to-end working as of 2026-05-23. Upload the bundled sample CSV (`backend/sample_data/classroom_scores_sample.csv`) and all 6 views populate; PDF export downloads a valid report.
+
 ## Roadmap
 
-- [ ] CSV upload + schema detection
-- [ ] Overview view (KPIs)
-- [ ] At-risk students view
-- [ ] Topic heatmap
-- [ ] Percentile bands
-- [ ] Cohort progression line chart
-- [ ] K-Means clusters view
-- [ ] One-click PDF export
-- [ ] Sample dataset
+- [x] CSV upload + schema detection (long + wide layouts)
+- [x] Overview view (KPIs)
+- [x] At-risk students view
+- [x] Topic heatmap (color-graded HSL cells)
+- [x] Percentile bands bar chart
+- [x] Cohort progression line chart
+- [x] K-Means clusters scatter (current % vs improvement velocity)
+- [x] One-click PDF export
+- [x] Sample dataset
+- [ ] Chart thumbnails in the PDF report (currently text + tables only)
+- [ ] Wide-form CSV smoke test (long form is what the sample exercises)
+- [ ] Postgres-backed persistence (currently in-memory, dies on backend restart)
+- [ ] Deployed demo URL
 
 ## License
 
